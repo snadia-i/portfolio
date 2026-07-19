@@ -1,0 +1,1412 @@
+/* =========================================================
+   1. CUSTOM FONTS
+   ========================================================= */
+
+@font-face {
+  font-family: "Anaktoria";
+  src:
+    url("./assets/fonts/Anaktoria.woff2") format("woff2"),
+    url("./assets/fonts/Anaktoria.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rascal";
+  src:
+    url("./assets/fonts/RASCAL__.WOFF2") format("woff2"),
+    url("./assets/fonts/RASCAL__.TTF") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+
+/* =========================================================
+   2. COLOURS AND REUSABLE VALUES
+   ========================================================= */
+
+:root {
+  --background: #563526;
+  --surface-muted: #563526;
+  --surface: #f3eddf;
+
+  --ink: #2a1b16;
+  --muted-ink: #6e5548;
+  --text-on-dark: #f3eddf;
+
+  --accent: #c1d7ea;
+  --accent-dark: #3f6683;
+  --accent-border: #7fa5c3;
+
+  --border-size: 2px;
+  --shadow: 8px 8px 0 rgba(35, 24, 21, 0.22);
+  --header-height: 62px;
+}
+
+
+/* =========================================================
+   3. RESET AND BASE STYLES
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  grid-template-rows:
+    var(--header-height)
+    minmax(0, 1fr)
+    44px;
+
+  min-height: 100dvh;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      rgba(243, 237, 223, 0.045) 1px,
+      transparent 1px
+    ),
+    var(--background);
+  background-size: 100% 24px;
+
+  color: var(--ink);
+  font-family: "Anaktoria", Georgia, serif;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  border-radius: 0;
+}
+
+
+/* =========================================================
+   4. HEADER AND NAVIGATION
+   ========================================================= */
+
+.desktop-header {
+  position: relative;
+  top: auto;
+  z-index: 3000;
+
+  display: flex;
+  align-items: center;
+
+  height: var(--header-height);
+  padding: 0 20px;
+
+  background: var(--background);
+  border-bottom: var(--border-size) solid var(--accent);
+  color: var(--accent);
+}
+
+.brand {
+  z-index: 2;
+}
+
+.brand-icon {
+  display: inline-block;
+
+  color: var(--accent);
+  font-size: 2rem;
+  line-height: 1;
+
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.brand:hover .brand-icon {
+  color: var(--text-on-dark);
+  transform: rotate(12deg) scale(1.1);
+}
+
+.site-menu {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  gap: 24px;
+}
+
+.site-menu a {
+  padding: 7px 11px;
+
+  color: var(--accent);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.site-menu a:hover,
+.site-menu a.active,
+.site-menu a[aria-current="page"] {
+  color: var(--text-on-dark);
+  text-decoration-thickness: 2px;
+}
+
+.header-clock {
+  margin-left: auto;
+}
+
+#live-clock {
+  color: var(--accent);
+  font-family: "Anaktoria", Georgia, serif;
+  font-size: 1rem;
+}
+
+
+/* =========================================================
+   5. GENERAL PAGE LAYOUT
+   ========================================================= */
+
+.page-shell {
+  width: 100%;
+  max-width: 850px;
+  min-height: 0;
+  height: 100%;
+
+  margin: 0 auto;
+  padding: 46px 24px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.window-grid,
+.project-window-list {
+  display: grid;
+  align-items: start;
+  gap: 24px;
+}
+
+.project-window-list {
+  gap: 26px;
+}
+
+.two-column-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.full-span {
+  grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   6. GENERAL INTRODUCTION AND PAGE HEADINGS
+   ========================================================= */
+
+.desktop-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100vh;
+  padding: 40px 24px;
+
+  text-align: center;
+}
+
+.intro-copy {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  width: min(900px, 100%);
+}
+
+.eyebrow,
+.window-username,
+.timeline-date {
+  color: var(--accent-dark);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.intro-copy h1 {
+  max-width: 850px;
+  margin: 10px 0 20px;
+
+  font-family: "Anaktoria", Georgia, serif;
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+}
+
+.page-heading {
+  margin-bottom: 34px;
+}
+
+.page-heading h1 {
+  max-width: 850px;
+  margin: 10px 0 20px;
+
+  color: var(--accent);
+  font-family: "Anaktoria", Georgia, serif;
+  font-size: clamp(2.3rem, 6vw, 4.4rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  text-align: center;
+}
+
+.page-heading > p,
+.page-heading .eyebrow {
+  color: var(--text-on-dark);
+}
+
+.intro-text,
+.page-heading > p:last-child {
+  max-width: 720px;
+
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   7. RETRO WINDOWS
+   ========================================================= */
+
+.retro-window {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+
+  background: var(--surface);
+  border: var(--border-size) solid var(--accent-border);
+  box-shadow: var(--shadow);
+}
+
+.window-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+
+  min-height: 48px;
+  padding: 6px 7px 6px 12px;
+
+  background: var(--surface-muted);
+  border-bottom: var(--border-size) solid var(--accent);
+  color: var(--accent);
+
+  cursor: default;
+  font-size: 0.86rem;
+  font-weight: 700;
+  user-select: none;
+}
+
+.window-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.window-controls button,
+.window-control-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 31px;
+  height: 31px;
+  padding: 0;
+
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.window-controls button:hover,
+.window-control-link:hover,
+.resume-close:hover {
+  background: var(--accent);
+  color: var(--background);
+}
+
+.window-controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.window-controls button:disabled:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.window-body {
+  min-height: 0;
+  height: auto;
+  padding: 20px;
+
+  color: var(--ink);
+  overflow: visible;
+}
+
+.window-body h2 {
+  margin: 8px 0 16px;
+
+  color: var(--accent-dark);
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+body[data-page="projects"] .window-body h3 {
+  margin: 28px 0 12px;
+
+  color: var(--accent-dark);
+
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 6px;
+}
+
+.window-body p,
+.window-body li,
+.window-body dd {
+  line-height: 1.7;
+}
+
+.window-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+
+  padding: 8px 10px;
+
+  background: var(--surface-muted);
+  border-top: var(--border-size) solid var(--accent);
+  color: var(--accent);
+
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   8. MAXIMIZED WINDOW STATE
+   ========================================================= */
+
+body.window-maximized {
+  overflow: hidden;
+}
+
+.retro-window.is-maximized {
+  position: fixed;
+  inset: 76px 24px 56px;
+  z-index: 2000;
+
+  display: flex;
+  flex-direction: column;
+
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  overflow: hidden;
+}
+
+.retro-window.is-maximized .window-body {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+
+/* =========================================================
+   9. PROJECT CONTENT
+   ========================================================= */
+
+.hero-window-body {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(220px, 0.45fr) minmax(0, 1fr);
+}
+
+.project-preview,
+.project-detail-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(260px, 0.7fr) minmax(0, 1fr);
+}
+
+.portrait-placeholder,
+.project-placeholder {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+
+  min-height: 300px;
+  padding: 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      transparent 48%,
+      var(--accent) 49%,
+      var(--accent) 51%,
+      transparent 52%
+    ),
+    var(--surface-muted);
+
+  border: var(--border-size) solid var(--accent);
+  color: var(--accent);
+  text-align: center;
+}
+
+.portrait-placeholder strong,
+.project-placeholder span {
+  margin: 8px 0;
+  font-size: 1.15rem;
+}
+
+.portrait-placeholder small,
+.project-placeholder small {
+  padding: 4px 6px;
+  background: var(--surface);
+}
+
+/* Normal project media panel */
+.project-media {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  background: var(--surface);
+}
+
+/* Image area */
+.project-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 300px;
+  padding: 12px;
+
+  background: var(--surface);
+  border: 2px solid var(--accent-dark);
+  overflow: hidden;
+}
+
+.project-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+.project-information {
+  min-width: 0;
+}
+
+.project-more {
+  display: none;
+}
+
+.retro-window.is-maximized .project-more {
+  display: block;
+}
+
+.retro-window.is-maximized .project-summary {
+  display: none;
+}
+
+/* Read-more tooltip on maximize button */
+body[data-page="projects"] [data-maximize] {
+  position: relative;
+}
+
+body[data-page="projects"]
+.retro-window:not(.is-maximized)
+[data-maximize]::after {
+  content: "read more!";
+
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 9999;
+
+  padding: 6px 10px;
+  white-space: nowrap;
+
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  box-shadow: 3px 3px 0 var(--accent-border);
+  color: var(--ink);
+
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(-4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+}
+
+body[data-page="projects"]
+.retro-window:not(.is-maximized)
+[data-maximize]:hover::after,
+body[data-page="projects"]
+.retro-window:not(.is-maximized)
+[data-maximize]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Photo viewer controls */
+.gallery-controls {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+
+  width: 100%;
+  min-height: 40px;
+
+  margin: 0;
+
+  background: var(--surface);
+  border-right: 2px solid var(--accent-dark);
+  border-bottom: 2px solid var(--accent-dark);
+  border-left: 2px solid var(--accent-dark);
+}
+
+.gallery-prev,
+.gallery-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+  color: var(--accent-dark);
+
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.gallery-prev {
+  border-right: 2px solid var(--accent-dark);
+}
+
+.gallery-next {
+  border-left: 2px solid var(--accent-dark);
+}
+
+.gallery-prev:hover,
+.gallery-next:hover,
+.gallery-prev:focus-visible,
+.gallery-next:focus-visible {
+  background: var(--accent-dark);
+  color: var(--surface);
+  outline: 0;
+}
+
+.gallery-prev:disabled,
+.gallery-next:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.gallery-prev:disabled:hover,
+.gallery-next:disabled:hover {
+  background: transparent;
+  color: var(--accent-dark);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-prev:hover,
+  .gallery-next:hover {
+    background: var(--accent-dark);
+    color: var(--surface);
+  }
+}
+
+/* Mobile tap effect */
+.gallery-prev:active,
+.gallery-next:active {
+  background: var(--accent-dark);
+  color: var(--surface);
+}
+
+/* Keyboard accessibility */
+.gallery-prev:focus-visible,
+.gallery-next:focus-visible {
+  background: var(--accent-dark);
+  color: var(--surface);
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.gallery-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.gallery-dots button {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+
+  background: transparent;
+  border: 2px solid var(--accent-dark);
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+
+.gallery-dots button:hover,
+.gallery-dots button:focus-visible {
+  background: var(--accent);
+  outline: 0;
+}
+
+.gallery-dots button.active {
+  background: var(--accent-dark);
+}
+
+/* Hide gallery controls when a project has only one image */
+.gallery-controls.single-image {
+  display: none;
+}
+
+
+/* =========================================================
+   10. MAXIMIZED PROJECT LAYOUT
+   Left gallery stays visible; right project text scrolls
+   ========================================================= */
+
+.retro-window.is-maximized .window-body {
+  flex: 1;
+  min-height: 0;
+
+  padding: 0;
+  overflow: hidden;
+}
+
+.retro-window.is-maximized .project-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 30%) minmax(0, 1fr);
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  gap: 34px;
+  padding: 24px;
+}
+
+/* Fixed left-side photo viewer */
+.retro-window.is-maximized .project-media {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* Image fills the available viewer height */
+.retro-window.is-maximized .project-image {
+  flex: 1;
+  min-height: 0;
+  padding: 14px;
+}
+
+/* Right panel scrolls independently */
+.retro-window.is-maximized .project-information {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  padding-right: 12px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* =========================================================
+   11. TAGS, BUTTONS, AND LINKS
+   ========================================================= */
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin: 18px 0;
+}
+
+.tag-row span {
+  padding: 5px 8px;
+
+  background: var(--surface-muted);
+  color: var(--accent);
+
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.retro-button,
+.text-link {
+  display: inline-block;
+
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.retro-button {
+  padding: 9px 12px;
+  border: 2px solid var(--accent-dark);
+}
+
+.retro-button:hover,
+.text-link:hover {
+  background: var(--accent-dark);
+  color: var(--surface);
+}
+
+.coming-soon {
+  cursor: not-allowed;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.compact-list {
+  padding-left: 20px;
+}
+
+
+/* =========================================================
+   12. ABOUT, SKILLS, TIMELINE, AND CONTACT
+   ========================================================= */
+
+.prose {
+  min-height: 0;
+}
+
+.prose p {
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.prose p + p {
+  margin-top: 1.4rem;
+}
+
+.window-username,
+.timeline-date,
+.system-list dt,
+.skill-panels h2,
+.text-link,
+.retro-button,
+.contact-directory a {
+  color: var(--accent-dark);
+}
+
+.system-list {
+  margin: 0;
+}
+
+.system-list > div {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 44px 1fr;
+
+  padding: 14px 0;
+  border-bottom: 1px solid var(--surface-muted);
+}
+
+.system-list > div:last-child {
+  border-bottom: 0;
+}
+
+.system-list dd {
+  margin: 0;
+}
+
+.skill-panels {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.skill-panels section {
+  min-height: 145px;
+  padding: 14px;
+
+  border: 2px solid var(--accent-dark);
+}
+
+.skill-panels h2 {
+  margin-top: 0;
+
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.timeline-list {
+  display: grid;
+  gap: 0;
+}
+
+.timeline-entry {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 58px minmax(0, 1fr);
+
+  padding: 24px 0;
+  border-bottom: 2px solid var(--surface-muted);
+}
+
+.timeline-entry:last-child {
+  border-bottom: 0;
+}
+
+.timeline-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  background: var(--accent-dark);
+  color: var(--surface);
+  font-weight: 700;
+}
+
+.timeline-entry h2 {
+  font-size: 1.35rem;
+}
+
+.contact-directory {
+  display: grid;
+  gap: 10px;
+}
+
+.contact-directory a {
+  display: grid;
+  gap: 5px;
+
+  padding: 14px;
+
+  border: 2px solid var(--accent-dark);
+  text-decoration: none;
+}
+
+.contact-directory a:hover {
+  background: var(--accent-dark);
+  color: var(--surface);
+}
+
+.contact-directory span {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.contact-directory strong {
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   13. HOMEPAGE
+   ========================================================= */
+
+body[data-page="home"] .page-shell {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: none;
+  min-height: calc(100dvh - var(--header-height));
+
+  margin: 0;
+  padding: 24px 24px 68px;
+}
+
+body[data-page="home"] .desktop-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  text-align: center;
+}
+
+body[data-page="home"] .intro-copy {
+  width: min(1000px, 100%);
+  margin: 0 auto;
+}
+
+body[data-page="home"] .eyebrow {
+  margin: 0 0 30px;
+
+  color: var(--text-on-dark);
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body[data-page="home"] .desktop-intro h1 {
+  margin: 0 0 clamp(18px, 2vw, 28px);
+
+  color: var(--accent);
+  font-family: "Rascal", cursive;
+  font-size: clamp(6rem, 12vw, 9rem);
+  font-weight: 400;
+  line-height: 0.8;
+}
+
+body[data-page="home"] .intro-subtitle {
+  max-width: 680px;
+  margin: 0 auto clamp(24px, 3vw, 36px);
+
+  color: var(--text-on-dark);
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  line-height: 1.5;
+  text-transform: lowercase;
+}
+
+body[data-page="home"] .intro-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 18px 34px;
+}
+
+body[data-page="home"] .intro-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--accent);
+  font-size: 1.25rem;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+body[data-page="home"] .desktop-header {
+  background: transparent;
+  border-bottom: 0;
+}
+
+body[data-page="home"] .site-footer {
+  background: transparent;
+  border-top: 0;
+}
+
+/* =========================================================
+   14. RESUME DIALOG
+   ========================================================= */
+
+.resume-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+
+  display: grid;
+  place-items: center;
+
+  padding: 88px 24px 24px;
+
+  background: rgba(42, 27, 22, 0.7);
+  backdrop-filter: blur(2px);
+}
+
+.resume-overlay[hidden] {
+  display: none;
+}
+
+.resume-window {
+  width: min(900px, 100%);
+  height: min(760px, calc(100vh - 120px));
+  margin: 0;
+  overflow: hidden;
+}
+
+.resume-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.resume-body iframe {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background: var(--surface);
+  border: 0;
+}
+
+body.resume-open {
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   15. PAGE FADE TRANSITION
+   ========================================================= */
+
+html.js body {
+  opacity: 0;
+  transition: opacity 280ms ease-in-out;
+}
+
+html.js body.page-loaded {
+  opacity: 1;
+}
+
+html.js body.page-exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   16. TABLET RESPONSIVE STYLES
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .hero-window-body,
+  .project-preview,
+  .project-detail-grid,
+  .two-column-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .retro-window.is-maximized .project-detail-grid {
+    grid-template-columns: minmax(280px, 38%) minmax(0, 1fr);
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .skill-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================================
+   17. MOBILE RESPONSIVE STYLES
+   ========================================================= */
+
+@media (max-width: 700px) {
+  :root {
+    --header-height: 72px;
+    --footer-height: 40px;
+  }
+
+  body {
+    grid-template-rows:
+      var(--header-height)
+      minmax(0, 1fr)
+      40px;
+  }
+
+  .desktop-header,
+  body[data-page="home"] .desktop-header {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+
+    height: var(--header-height);
+    padding: 0 12px;
+  }
+
+  .brand,
+  body[data-page="home"] .brand {
+    position: static;
+    grid-column: 1;
+    justify-self: start;
+
+    margin: 0;
+    transform: none;
+  }
+
+  .site-menu,
+  body[data-page="home"] .site-menu {
+    position: static;
+    grid-column: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    margin: 0;
+    gap: clamp(6px, 2.2vw, 12px);
+
+    overflow: visible;
+    transform: none;
+    white-space: nowrap;
+  }
+
+  .site-menu a,
+  body[data-page="home"] .site-menu a {
+    flex-shrink: 0;
+
+    padding: 6px 0;
+
+    font-size: clamp(0.82rem, 3.2vw, 1rem);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .header-clock,
+  body[data-page="home"] .header-clock {
+    display: none;
+  }
+
+  .page-shell {
+    padding: 30px 12px;
+  }
+
+  .skill-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .retro-window.is-maximized {
+    inset: 78px 6px 46px;
+  }
+
+
+  .retro-window.is-maximized .project-detail-grid {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+    padding: 12px;
+
+    overflow-y: auto;
+  }
+
+  .retro-window.is-maximized .project-media {
+    flex: none;
+    height: auto;
+    overflow: visible;
+  }
+
+  .retro-window.is-maximized .project-image {
+    flex: none;
+    min-height: 240px;
+    max-height: 42vh;
+    padding: 8px;
+  }
+
+  .retro-window.is-maximized .project-information {
+    flex: none;
+    height: auto;
+    padding-right: 0;
+    overflow: visible;
+  }
+
+  .prose p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+body[data-page="home"] .desktop-intro {
+    padding: 0 18px;
+  }
+
+  body[data-page="home"] .desktop-intro h1 {
+    font-size: clamp(4.5rem, 24vw, 7rem);
+    margin-bottom: 34px;
+  }
+
+  body[data-page="home"] .intro-subtitle {
+    width: 100%;
+    max-width: none;
+
+    font-size: clamp(0.72rem, 2.8vw, 0.92rem);
+    letter-spacing: 0.03em;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  body[data-page="home"] .intro-links {
+    gap: 16px 24px;
+  }
+.resume-overlay {
+    padding: 82px 10px 10px;
+  }
+
+  .resume-window {
+    width: 100%;
+    height: calc(100vh - 92px);
+  }
+
+  .site-footer {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 420px) {
+  body[data-page="home"] .intro-links {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 350px) {
+  .site-menu a,
+  body[data-page="home"] .site-menu a {
+    font-size: 0.78rem;
+  }
+
+  .site-menu,
+  body[data-page="home"] .site-menu {
+    gap: 6px;
+  }
+}
+
+
+/* =========================================================
+   18. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  html.js body {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   19. FOOTER
+   ========================================================= */
+
+.site-footer {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 20px;
+
+  background: var(--background);
+  border-top: var(--border-size) solid var(--accent);
+  color: var(--accent);
+
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+
